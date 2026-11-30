@@ -10,6 +10,27 @@ top of the `<script>` in `wandermark.html`, and it's shown at the bottom of the
 
 ---
 
+## [0.9.101] — Cheaper Google Places usage
+
+Preparation for turning `CONFIG.googlePlacesEnabled` back on (still `false`).
+
+### Changed
+- **Search:** typing runs Places Autocomplete only, with one session token per
+  search, so the keystrokes and the final pick are billed as one session rather
+  than per request. Results are cached per query (refocusing the box doesn't
+  search again). The full Text Search — better for some kanji names, but a
+  pricier per-request call — used to run alongside every autocomplete; it now
+  runs only when you tap the **🔎 Search Google for "…"** row.
+- **Popup photos:** opening a popup no longer makes a Place Details call to
+  refresh the photo. If a place has no photo or its saved photo link has expired,
+  a **📷 Load photo** button fetches it once on tap.
+- **Place list:** no longer loads Google photo thumbnails (each load is billed);
+  photos appear in popups only.
+- **Enrich from Google / Refresh from Google** ask for confirmation with an
+  estimate of how many paid requests the run will make.
+
+---
+
 ## [0.9.100] — Paste a location from Google Maps
 
 ### Added
