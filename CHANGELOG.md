@@ -10,6 +10,16 @@ top of the `<script>` in `wandermark.html`, and it's shown at the bottom of the
 
 ---
 
+## [0.9.102] — Google Places back on
+
+### Changed
+- `CONFIG.googlePlacesEnabled` is `true` again. Search uses Google Places
+  (autocomplete with session tokens, "Search Google for …" for full Text
+  Search), tapping a Google POI opens its details, popups offer "📷 Load photo",
+  and ⋯ → Enrich from Google is available. The cost-saving behaviour from 0.9.101
+  stays in place. Keep a requests-per-day quota on the Places API in the Cloud
+  console as the hard spending cap.
+
 ## [0.9.101] — Cheaper Google Places usage
 
 Preparation for turning `CONFIG.googlePlacesEnabled` back on (still `false`).

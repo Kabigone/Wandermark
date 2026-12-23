@@ -3,10 +3,12 @@
   Map engine: OpenStreetMap (keyless) or Google Maps (built-in shared key, or
   bring your own).
 
-  VERSION: 0.9.101
+  VERSION: 0.9.102
   Full history is in CHANGELOG.md; how the code is organised is in README.md.
 
   Changelog (summary):
+    0.9.102 Google Places back on (googlePlacesEnabled:true): Google search,
+           place details, POI taps and on-demand photos work again.
     0.9.101 Cheaper Google Places: session-token autocomplete only (full Text
            Search on tap), cached queries, no per-popup photo refresh (tap to load),
            no Google photos in the list, cost confirm for bulk Enrich/Refresh.
@@ -814,7 +816,7 @@
 <script>
 (function(){
 "use strict";
-var WANDERMARK_VERSION="0.9.101";
+var WANDERMARK_VERSION="0.9.102";
 
 /* ============================================================================
    CONFIG — optional shared credentials so friends can just open the URL.
@@ -832,7 +834,7 @@ var CONFIG={
        address lookup use free OpenStreetMap Nominatim, Google POIs aren't tappable, saved Google photos
        aren't loaded. Drive sync/sign-in are separate free APIs and unaffected by either. */
   googleMapsEnabled:true,
-  googlePlacesEnabled:false,
+  googlePlacesEnabled:true,
   apiKey:"AIzaSyDMrPg3INdf6lXcclBvmVK5necLa93q7JA",         // Referrer-restricted Google API key — covers Maps JS + Places (base map, search, photos) AND the Drive API (reads the shared folder). One key, multiple APIs enabled on it.
   driveFolderId:"",  // shared Drive folder ID (folder shared "Anyone with the link → Viewer")
   oauthClientId:"571277467395-6ik6sfbvubt11h6cg137g5g9npr9pkrs.apps.googleusercontent.com"   // OAuth Client ID (…apps.googleusercontent.com) — for sign-in to edit/save

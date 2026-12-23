@@ -12,8 +12,8 @@ the file in a browser. It's hosted on GitHub Pages and shared with friends.
 - Map engines: keyless **OpenStreetMap** (Leaflet) or **Google Maps** (user's API key).
   Google Maps Platform is billed per use, so two site-wide switches in `CONFIG`:
   `googleMapsEnabled` (currently `true`: Google base map) and `googlePlacesEnabled`
-  (currently `false`: no Places/Geocoding calls, no Google photo loads; search and
-  geocoding fall back to OSM Nominatim on either engine). Drive APIs are unaffected.
+  (currently `true`; set `false` to stop all Places/Geocoding calls and Google photo
+  loads, with search and geocoding falling back to OSM Nominatim). Drive APIs are unaffected.
 - Optional **Google Drive sync**: reads a shared folder of map JSONs (API key) and,
   when signed in (OAuth), writes maps back so friends can collaborate.
 
