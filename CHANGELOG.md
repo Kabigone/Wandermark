@@ -10,6 +10,14 @@ top of the `<script>` in `wandermark.html`, and it's shown at the bottom of the
 
 ---
 
+## [0.9.103] — Remove import reminder notes
+
+### Fixed
+- The Ramen Tokyo 百名店 and Taipei/Taichung/Tainan import files added a line to
+  every place's notes saying the pin was approximate and to run Enrich from
+  Google. Those exact lines are now removed when maps load from the browser,
+  an import or Drive. Other note text (closing days, award notes) is kept.
+
 ## [0.9.102] — Google Places back on
 
 ### Changed

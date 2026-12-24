@@ -3,10 +3,12 @@
   Map engine: OpenStreetMap (keyless) or Google Maps (built-in shared key, or
   bring your own).
 
-  VERSION: 0.9.102
+  VERSION: 0.9.103
   Full history is in CHANGELOG.md; how the code is organised is in README.md.
 
   Changelog (summary):
+    0.9.103 Strip the "run Enrich from Google" reminder lines that the Ramen Tokyo and
+           Taiwan import files put in every place's notes.
     0.9.102 Google Places back on (googlePlacesEnabled:true): Google search,
            place details, POI taps and on-demand photos work again.
     0.9.101 Cheaper Google Places: session-token autocomplete only (full Text
@@ -816,7 +818,7 @@
 <script>
 (function(){
 "use strict";
-var WANDERMARK_VERSION="0.9.102";
+var WANDERMARK_VERSION="0.9.103";
 
 /* ============================================================================
    CONFIG — optional shared credentials so friends can just open the URL.
@@ -1339,8 +1341,13 @@ function createMapFromData(o){ var id=uid(); LIB.maps[id]={id:id,name:o.name||"I
    handles every state gracefully: publishes if ready, prompts sign-in if
    needed, or asks you to connect a Drive folder if there isn't one yet. */
 function publishNewMap(id){ var m=LIB.maps[id]; if(m&&!m.driveId&&appSettings.drive&&appSettings.drive.folderId) driveSaveMap(m,null,{silent:true}); }
+/* Import files made by Claude (0.9.101/0.9.102 era) put a "run Enrich" reminder line in every place's notes.
+   Those lines are noise once read, so they are stripped wherever places are loaded. */
+var IMPORT_HINT_RE=/^(Pin is at the nearest station \(.*\), not the shop .*Enrich from Google to fix\.|Pin position is approximate \(from the Google link\)\..*Enrich from Google.*)$/;
+function stripImportHints(notes){ if(!notes||notes.indexOf("Enrich from Google")<0) return notes||"";
+  return notes.split("\n").filter(function(l){ return !IMPORT_HINT_RE.test(l.trim()); }).join("\n").replace(/^\s+|\s+$/g,""); }
 function normalizePlace(p){ return {id:p.id||uid(),name:p.name||"",address:p.address||"",lat:+p.lat,lng:+p.lng,categoryId:p.categoryId||"other",icon:p.icon||"",
-  notes:p.notes||"",hours:p.hours||"",hoursByDay:p.hoursByDay||null,website:p.website||"",photoUrl:p.photoUrl||"",googleUrl:p.googleUrl||"",placeId:p.placeId||"",
+  notes:stripImportHints(p.notes),hours:p.hours||"",hoursByDay:p.hoursByDay||null,website:p.website||"",photoUrl:p.photoUrl||"",googleUrl:p.googleUrl||"",placeId:p.placeId||"",
   rating:(typeof p.rating==="number")?p.rating:null,priceLevel:(typeof p.priceLevel==="number")?p.priceLevel:null,genre:p.genre||"",
   tags:normalizeTags(p.tags),createdAt:p.createdAt||Date.now()}; }
 function normalizeTags(t){ if(Array.isArray(t)) return t.map(function(x){return (""+x).trim();}).filter(Boolean);
@@ -2966,7 +2973,7 @@ function boot(){ wireUI(); loadDriveToken(); var oauthReturn=handleOAuthRedirect
       else if(d&&d.places){ var id=newMap("My map","personal"); LIB.maps[id].places=d.places.map(normalizePlace); if(d.categories&&d.categories.length) LIB.maps[id].categories=d.categories; LIB.activeId=id; if(d.settings) appSettings=Object.assign({lang:"native"},d.settings); ok=true; }
     }catch(e){} }
     if(!ok || !LIB.activeId || !LIB.maps[LIB.activeId]){ if(!LIB.order.length){ var id2=newMap("My map","personal"); LIB.activeId=id2; } else LIB.activeId=LIB.order[0]; }
-    Object.keys(LIB.maps).forEach(function(k){ var m=LIB.maps[k]; if(!m.categories||!m.categories.length) m.categories=freshCats(); if(!m.places) m.places=[]; if(!m.kind) m.kind="personal";
+    Object.keys(LIB.maps).forEach(function(k){ var m=LIB.maps[k]; (m.places||[]).forEach(function(p){ if(p&&p.notes) p.notes=stripImportHints(p.notes); }); if(!m.categories||!m.categories.length) m.categories=freshCats(); if(!m.places) m.places=[]; if(!m.kind) m.kind="personal";
       if(m.mine===undefined) m.mine=(m.source!=="drive"); });
     state=LIB.maps[LIB.activeId];
     if(!appSettings.drive) appSettings.drive={folderId:"",folderName:"",key:"",clientId:"",auto:false};
